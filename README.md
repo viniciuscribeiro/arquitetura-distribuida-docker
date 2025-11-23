@@ -25,7 +25,7 @@ A infraestrutura é composta por **5 servidores distintos** rodando em container
 | **Session Store** | `172.20.0.4` | Persistência de Sessão Centralizada | Redis |
 
 ### Diagrama da Solução
-![Mapa da Rede](mapa_rede.png)
+<img width="2613" height="1622" alt="mapa_rede" src="https://github.com/user-attachments/assets/8ec949b1-4796-4a17-b70b-58818a452151" />
 
 ---
 
