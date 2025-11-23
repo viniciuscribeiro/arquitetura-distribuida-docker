@@ -1,0 +1,16 @@
+$TTL 2
+@       IN      SOA     ns1.meutrabalho.com.br. admin.meutrabalho.com.br. (
+                        2023112202 ; Serial (Aumentei o serial)
+                        2          ; Refresh
+                        2          ; Retry
+                        2419200    ; Expire
+                        2 )        ; Negative Cache TTL
+
+; Servidor de Nomes
+@       IN      NS      ns1.meutrabalho.com.br.
+ns1     IN      A       172.20.0.2
+
+; --- BALANCEAMENTO ROUND ROBIN (IPs Locais Visíveis) ---
+www     IN      A       127.0.0.2
+www     IN      A       127.0.0.3
+www     IN      A       127.0.0.4

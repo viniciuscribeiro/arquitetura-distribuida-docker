@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Meu Perfil</title>
+    <style>
+        body { font-family: sans-serif; background-color: #e9ecef; padding: 50px; }
+        .card { background: white; max-width: 600px; margin: 0 auto; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; }
+        .info { margin: 15px 0; padding: 10px; background: #f8f9fa; border-left: 5px solid #28a745; }
+        .server-badge { background-color: #ffc107; padding: 5px 10px; border-radius: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Olá, {{ name }}!</h1>
+        <p>Você acessou a área segura com persistência de sessão.</p>
+        
+        <div class="info">
+            <p><strong>Servidor Atual:</strong> <span class="server-badge">{{ server_id }}</span></p>
+            <p><strong>Logado em:</strong> {{ time }}</p>
+            <p><strong>Código da Sessão:</strong> {{ code }}</p>
+        </div>
+
+        <p><em>Tente atualizar a página (F5). Se o DNS mudar o servidor (Servidor Atual), você deve continuar logado!</em></p>
+        
+        <br>
+        <a href="/logout">Sair do Sistema</a>
+    </div>
+</body>
+</html>

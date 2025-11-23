@@ -1,0 +1,91 @@
+version: '3'
+
+services:
+  # --- SERVIDOR 1: DNS (Bind9) ---
+  dns:
+    image: ubuntu/bind9
+    container_name: servidor_dns
+    networks:
+      app_network:
+        ipv4_address: 172.20.0.2
+    ports:
+      - "53:53/udp"
+      - "53:53/tcp"
+    volumes:
+      - ./dns_config:/etc/bind
+    command: ["-g"]
+
+  # --- SERVIDOR 2: Banco de Dados + Redis ---
+  db_redis:
+    image: postgres:13
+    container_name: servidor_dados
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: senha_secreta
+      POSTGRES_DB: users_db
+    networks:
+      app_network:
+        ipv4_address: 172.20.0.3
+
+  redis_session:
+    image: redis:alpine
+    container_name: servidor_sessao
+    networks:
+      app_network:
+        ipv4_address: 172.20.0.4
+
+  # --- SERVIDOR 3: App Web 01 ---
+  web1:
+    build: ./app
+    container_name: servidor_web_01
+    hostname: servidor_web_01
+    environment:
+      - SERVER_ID=Servidor_01
+    networks:
+      app_network:
+        ipv4_address: 172.20.0.10
+    depends_on:
+      - db_redis
+      - redis_session
+    ports:
+      - "127.0.0.2:80:80"
+
+  # --- SERVIDOR 4: App Web 02 ---
+  web2:
+    build: ./app
+    container_name: servidor_web_02
+    hostname: servidor_web_02
+    environment:
+      - SERVER_ID=Servidor_02
+    networks:
+      app_network:
+        ipv4_address: 172.20.0.11
+    depends_on:
+      - db_redis
+      - redis_session
+    ports:
+      - "127.0.0.3:80:80"
+
+  # --- SERVIDOR 5: App Web 03 ---
+  web3:
+    build: ./app
+    container_name: servidor_web_03
+    hostname: servidor_web_03
+    environment:
+      - SERVER_ID=Servidor_03
+    networks:
+      app_network:
+        ipv4_address: 172.20.0.12
+    depends_on:
+      - db_redis
+      - redis_session
+    ports:
+      - "127.0.0.4:80:80"
+
+# Definição da Rede
+networks:
+  app_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
